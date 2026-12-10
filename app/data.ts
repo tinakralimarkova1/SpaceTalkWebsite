@@ -69,7 +69,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
           { name: "James Merle Thomas", affiliation: "Helen Frankenthaler Foundation" },
           { name: "Adelheid Voskuhl", affiliation: "University of Pennsylvania" },
         ],
-        comment: "Chair: Alexander C.T. Geppert (New York University/NYU Shanghai)",
+        comment: "Chair: Alexander C. T. Geppert (New York University/NYU Shanghai)",
         date: "Tuesday, 16 September 2025",
         time: "10–11:30 EDT",
         location: "Location: Online",
@@ -135,7 +135,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
           { name: "Doug Millard", affiliation: "Science Museum" },
           { name: "Margaret Weitekamp", affiliation: "Smithsonian National Air and Space Museum" },
         ],
-        comment: "Moderation: Alexander C.T. Geppert (NYU/NYU Shanghai)",
+        comment: "Moderation: Alexander C. T. Geppert (NYU/NYU Shanghai)",
         date: "Tuesday, 20 May 2025",
         time: "10–11:30 EDT",
         location: "Location: Online",
@@ -158,7 +158,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         title: "Whither a Planetary Turn? A Roundtable",
         speakers: [
           { name: "Thore Bjørnvig", affiliation: "Copenhagen" },
-          { name: "Alexander C.T. Geppert", affiliation: "NYU/NYU Shanghai" },
+          { name: "Alexander C. T. Geppert", affiliation: "NYU/NYU Shanghai" },
           { name: "Haitian Ma", affiliation: "Universiteit van Amsterdam" },
           { name: "Tilmann Siebeneichner", affiliation: "ZZF Potsdam" },
           { name: "Brad Tabas", affiliation: "ENSTA Bretagne" },
@@ -294,7 +294,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
       {
         title: "Planetizing History",
         speakers: [
-          { name: "Alexander C.T. Geppert", affiliation: "NYU/NYU Shanghai" },
+          { name: "Alexander C. T. Geppert", affiliation: "NYU/NYU Shanghai" },
           { name: "Brad Tabas", affiliation: "ENSTA Bretagne" },
         ],
         comment: "Moderation: Anne Johnson (Universidad Iberoamericana)",
@@ -426,7 +426,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         context: "Europe's Past, Present, and Future: Utopias and Dystopias. 27th International Conference of Europeanists, 21-25 June 2021. Mini-symposium 'European Space Futures, Real and Imagined'.",
         date: "Thursday, 24 June 2021",
         time: "10:00–11:30 EDT",
-        chair: "Alexander C.T. Geppert (New York University and NYU Shanghai)",
+        chair: "Alexander C. T. Geppert (New York University and NYU Shanghai)",
         presentations: [
           { title: "From Dystopia on Earth to Utopia in Space, 1944-1969", name: "Robert Poole", affiliation: "University of Central Lancashire" },
           { title: "Speaking Space, 1954-1988", name: "Alexander Geppert" },
@@ -441,7 +441,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         context: "Europe's Past, Present, and Future: Utopias and Dystopias. 27th International Conference of Europeanists, 21-25 June 2021. Mini-symposium 'European Space Futures, Real and Imagined'.",
         date: "Thursday, 24 June 2021",
         time: "12:00–13:30 EDT",
-        chair: "Alexander C.T. Geppert (New York University and NYU Shanghai)",
+        chair: "Alexander C. T. Geppert (New York University and NYU Shanghai)",
         participants: [
           { name: "Martin Collins", affiliation: "Smithsonian National Air and Space Museum" },
           { name: "De Witt Douglas Kilgore", affiliation: "Indiana University" },
@@ -454,7 +454,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         context: "Tensions of Europe Digital Workshop Festival 2021, 28 June - 2 July 2021",
         date: "Monday, 28 June 2021",
         time: "17:00–19:00 CET",
-        chair: "Alexander C.T. Geppert (New York University and NYU Shanghai)",
+        chair: "Alexander C. T. Geppert (New York University and NYU Shanghai)",
         participants: [
           { name: "Martin Collins", affiliation: "Smithsonian National Air and Space Museum" },
           { name: "Valerie Olson", affiliation: "UC Irvine" },

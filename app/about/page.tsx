@@ -17,10 +17,10 @@ export default function AboutPage() {
       <section className="about-content" aria-label="About NYU Space Talks">
         <p>
           Inaugurated in spring 2021, NYU Space Talks: History, Politics, Astroculture is an academic
-          lecture series convened by Alexander C.T. Geppert at NYU&apos;s{" "}
-          <a href="https://cems.as.nyu.edu/page/home">Center for European and Mediterranean Studies</a>
-          {" "}and <a href="https://shanghai.nyu.edu/">NYU Shanghai</a>, in collaboration with the{" "}
-          <a href="https://as.nyu.edu/departments/history.html">Department of History</a> in New York
+          lecture series convened by Alexander C. T. Geppert at New York University’s{" "}
+          <a href="https://as.nyu.edu/faculty/alexander-geppert.html" target="_blank" rel="noopener noreferrer">Center for European and Mediterranean Studies</a>
+          {" "}and <a href="https://shanghai.nyu.edu/academics/faculty/directory/alexander-ct-geppert" target="_blank" rel="noopener noreferrer">NYU Shanghai</a>, in collaboration with the{" "}
+          <a href="https://as.nyu.edu/departments/history.html" target="_blank" rel="noopener noreferrer">Department of History</a> in New York
           City.
         </p>
 

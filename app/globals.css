@@ -5,6 +5,8 @@
   --font-lg: 2rem;
   --font-md: 1.25rem;
   --font-sm: 1rem;
+  --talk-title-size: 1.5rem;
+  --talk-date-size: 1.25rem;
   --background: #090d18;
   --foreground: #f6f0e6;
   --muted: #aab2c4;
@@ -460,6 +462,18 @@ h3 {
   align-self: start;
 }
 
+.talk-heading h3,
+.archive-talk-title {
+  font-size: var(--talk-title-size);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.talk-date > span {
+  font-size: var(--talk-date-size);
+  line-height: 1.35;
+}
+
 .talk-content {
   align-self: start;
   display: grid;
@@ -736,9 +750,6 @@ h3 {
 
 .archive-talk-title {
   color: var(--foreground);
-  font-size: var(--font-lg);
-  font-weight: 700;
-  line-height: 1.35;
 }
 
 .archive-talk-speaker {
@@ -759,14 +770,13 @@ h3 {
 .archive-talk-details {
   min-width: 0;
   overflow-wrap: anywhere;
-  padding: 22px 20px 24px calc(34% + 28px);
+  padding: 22px 20px 24px;
 }
 
 .archive-talk-details-with-image {
   display: grid;
   gap: 24px;
   grid-template-columns: minmax(180px, 0.34fr) minmax(0, 1fr);
-  padding-left: 20px;
 }
 
 .archive-talk-image {
@@ -1011,10 +1021,6 @@ h3 {
   .archive-talk-summary::after {
     grid-column: 2;
     grid-row: 1 / span 2;
-  }
-
-  .archive-talk-details {
-    padding-left: 20px;
   }
 
   .archive-talk-details-with-image {

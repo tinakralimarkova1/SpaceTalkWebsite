@@ -122,11 +122,11 @@ export default async function Home() {
           <p>
             Each semester, established and upcoming scholars present the latest
             research on the history and politics of outer space, extraterrestrial
-            life and astroculture, both in Europe and around the globe.
+            life, planetary history and astroculture, both in Europe and around the globe.
           </p>
           <p>
             Inaugurated in spring 2021, NYU Space Talks is a lecture series
-            convened by Alexander C. T. Geppert at NYU&apos;s Center for
+            convened by Alexander C. T. Geppert at New York University’s Center for
             European and Mediterranean Studies and NYU Shanghai with the
             Department of History in New York City.
           </p>

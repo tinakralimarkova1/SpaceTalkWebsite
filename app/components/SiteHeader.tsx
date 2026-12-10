@@ -33,7 +33,7 @@ export function SiteHeader() {
 
   return (
     <header className="site-header">
-      <a className="nyu-link" href="https://as.nyu.edu">
+      <a className="nyu-link" href="https://as.nyu.edu" target="_blank" rel="noopener noreferrer">
         <Image
           src="/nyu-arts-and-science.svg"
           alt="NYU Arts & Science"

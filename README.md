@@ -28,6 +28,8 @@ History, Politics, Astroculture
 
 ## Documentation
 
+Link behavior: external web links (including NYU pages and Zoom registration) open in a new tab with `rel="noopener noreferrer"`. Internal pages, section anchors, and hosted PDFs stay in the current tab; downloads keep their download behavior. Email links use the default mail handler.
+
 The shared header uses the supplied NYU Arts & Science logo at `public/nyu-arts-and-science.svg`. Its link to `https://as.nyu.edu` is maintained in `app/components/SiteHeader.tsx`; sizing is in `app/globals.css`.
 
 The browser-tab icon is `public/space-black.png`, copied from the supplied transparent PNG. All pages use this icon through the metadata in `app/layout.tsx`; its versioned URL forces browsers to refresh their favicon cache when the icon changes.

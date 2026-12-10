@@ -100,8 +100,6 @@ function PosterEntry({ season }: { season: Season }) {
           <a
             className={styles.posterPreview}
             href={season.poster.pdf}
-            target="_blank"
-            rel="noreferrer"
             aria-label={`Open the ${season.label} poster PDF`}
           >
             <Image
@@ -117,8 +115,6 @@ function PosterEntry({ season }: { season: Season }) {
               className="button secondary"
               aria-label={`View ${season.label} poster PDF`}
               href={season.poster.pdf}
-              target="_blank"
-              rel="noreferrer"
             >
               View PDF
             </a>
