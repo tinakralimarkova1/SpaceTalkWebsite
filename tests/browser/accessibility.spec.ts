@@ -74,19 +74,19 @@ test("2021 archive includes the talks and full summer session programs", async (
   await expect(spring.locator(".archive-talk")).toHaveCount(3);
   await expect(summer.locator(".archive-talk")).toHaveCount(3);
   await expect(summer.locator(".archive-presentations > li")).toHaveCount(5);
-  await expect(summer.locator(".archive-participants").nth(0).locator("li")).toHaveCount(4);
-  await expect(summer.locator(".archive-participants").nth(1).locator("li")).toHaveCount(6);
+  await expect(summer.locator(".archive-participants").nth(0).locator("li")).toHaveCount(6);
+  await expect(summer.locator(".archive-participants").nth(1).locator("li")).toHaveCount(4);
   await expect(summer.getByText(/^Chair:/)).toHaveCount(3);
   await expect(summer.getByText(/^Discussant:/)).toContainText("Caitríona Ní Dhúill");
   await expect(spring.locator(".archive-season-number")).toHaveText("Season I");
   await expect(summer.locator(".archive-season-number")).toHaveCount(0);
 });
 
-test("archive dropdowns reveal the abstracts from the original season pages", async ({ page }) => {
+test("archive dropdowns reveal the abstracts and associated images", async ({ page }) => {
   await page.goto("/archive");
-  await expect(page.locator(".archive-talk-abstract")).toHaveCount(42);
-  await expect(page.locator(".archive-talk-image")).toHaveCount(21);
-  await expect(page.locator(".archive-talk-image-source")).toHaveCount(21);
+  await expect(page.locator(".archive-talk-abstract")).toHaveCount(46);
+  await expect(page.locator(".archive-talk-image")).toHaveCount(24);
+  await expect(page.locator(".archive-talk-image-source")).toHaveCount(24);
   await expect(page.locator(".archive-talk-image-fallback")).toHaveCount(0);
   await expect(page.locator("#spring-2024 .archive-talk-image-source")).toHaveCount(4);
   await expect(page.locator("#spring-2024 .archive-talk-image-fallback")).toHaveCount(0);
@@ -115,7 +115,7 @@ test("archive roundtables pair every speaker with their institution", async ({ p
     hasText: "Whither a Planetary Turn?",
   });
   await expect(roundtable.locator("summary .archive-talk-speaker")).toHaveText(
-    "Thore Bjørnvig (Copenhagen), Alexander C.T. Geppert (NYU/NYU Shanghai), Haitian Ma (Universiteit van Amsterdam), Tilmann Siebeneichner (ZZF Potsdam), Brad Tabas (ENSTA Bretagne)",
+    "Thore Bjørnvig (Copenhagen), Alexander C. T. Geppert (NYU/NYU Shanghai), Haitian Ma (Universiteit van Amsterdam), Tilmann Siebeneichner (ZZF Potsdam), Brad Tabas (ENSTA Bretagne)",
   );
   await expect(roundtable.locator("summary .archive-talk-speaker")).toHaveCSS("color", "rgb(170, 178, 196)");
 
@@ -127,17 +127,17 @@ test("archive roundtables pair every speaker with their institution", async ({ p
   await expect(roundtable.locator(".archive-talk-details .comment")).toHaveCount(0);
 });
 
-test("talk numbers follow the historical sequence and skip Summer 2021", async ({ page }) => {
+test("archive sorts by date without renumbering talks", async ({ page }) => {
   await page.goto("/");
   const currentTalkNumbers = await page.locator(".talk-card h3").allTextContents();
   expect(currentTalkNumbers.map((title) => Number.parseInt(title, 10)).sort()).toEqual([44, 45, 46, 47]);
 
   await page.goto("/archive");
   await expect(page.locator("#spring-2026 .archive-talk-title")).toHaveText([
-    /43\. How to Think Like a Space Billionaire/,
-    /42\. Italy's Participation in Spacelab/,
-    /41\. Eyes in the Sky/,
-    /40\. Prelude to the Space Age/,
+    /43\. Prelude to the Space Age/,
+    /42\. Eyes in the Sky/,
+    /41\. Italy's Participation in Spacelab/,
+    /40\. How to Think Like a Space Billionaire/,
   ]);
   await expect(page.locator("#spring-2021 .archive-talk-title")).toHaveText([
     /3\. Militant Astroculture/,
@@ -146,14 +146,14 @@ test("talk numbers follow the historical sequence and skip Summer 2021", async (
   ]);
   await expect(page.locator("#fall-2023 .archive-talk-title")).toHaveText([
     /23\. The LDEF/,
-    /22\. Woman\/Astronaut/,
     /21\. Politics, Personalities and Space Programs/,
+    /22\. Woman\/Astronaut/,
     /20\. Mexico in Orbit/,
   ]);
   await expect(page.locator("#spring-2025 .archive-talk-title")).toHaveText([
     /35\. Space on Display/,
-    /34\. Where Were They\?/,
     /33\. The Société Astronomique de France/,
+    /34\. Where Were They\?/,
     /32\. History and Narrative in China's Space Program/,
   ]);
   await expect(page.locator("#fall-2025 .archive-talk-title")).toHaveText([
@@ -162,15 +162,30 @@ test("talk numbers follow the historical sequence and skip Summer 2021", async (
     /37\. Territory beyond Earth/,
     /36\. History, Communication and the Global Imagination/,
   ]);
-  const summerTitles = await page.locator("#summer-2021 .archive-talk-title").allTextContents();
-  expect(summerTitles.every((title) => !/^\d+\./.test(title))).toBe(true);
+  await expect(page.locator("#fall-2026 .archive-talk-title")).toHaveText([
+    /47\. When Is a Planet Just Right/,
+    /46\. The Kuafu Paradox/,
+    /45\. SETI@home 2\.0/,
+    /44\. A Mountain in Space/,
+  ]);
+  await expect(page.locator("#fall-2022 .archive-talk-title").first()).toHaveText(/^15\. Making the Ariane Rocket/);
+  await expect(page.locator("#summer-2021 .archive-talk-title")).toHaveText([
+    "Imagining, Limiting, Militarizing: European Astroculture and Beyond",
+    "European Astroculture and Beyond: A Roundtable",
+    "Planetary Poetics and Politics in Post-War Europe",
+  ]);
 
   const numberedTitles = await page.locator(".archive-talk-title").allTextContents();
   const archiveTalkNumbers = numberedTitles
-    .map((title) => title.match(/^(\d+)\./)?.[1])
-    .filter((number): number is string => Boolean(number))
-    .map(Number);
-  expect(archiveTalkNumbers).toEqual([...archiveTalkNumbers].sort((first, second) => second - first));
+    .flatMap((title) => title.match(/^(\d+)\./)?.[1] ?? [])
+    .map(Number)
+    .sort((first, second) => first - second);
+  expect(archiveTalkNumbers).toEqual(Array.from({ length: 47 }, (_, index) => index + 1));
+
+  for (const season of await page.locator(".archive-season").all()) {
+    const dates = (await season.locator(".talk-date").allTextContents()).map((date) => Date.parse(date));
+    expect(dates).toEqual([...dates].sort((first, second) => second - first));
+  }
 });
 
 test("current season separates upcoming and past talks and closes past registration", async ({ page }) => {

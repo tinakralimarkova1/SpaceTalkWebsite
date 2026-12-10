@@ -1,7 +1,11 @@
 type ArchiveParticipant = { name: string; affiliation?: string };
 
 type ArchiveTalk = {
+  number?: number;
   title: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
   speaker?: string;
   speakers?: ArchiveParticipant[];
   affiliation?: string;
@@ -22,6 +26,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
     slug: "spring-2026",
     talks: [
       {
+        number: 40,
         title: "How to Think Like a Space Billionaire",
         speaker: "Valerie A. Olson",
         affiliation: "University of California, Irvine",
@@ -30,6 +35,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 41,
         title: "Italy's Participation in Spacelab: A Case of Space Diplomacy?",
         speaker: "Piero Messina",
         affiliation: "Università degli Studi di Padova",
@@ -38,6 +44,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 42,
         title: "Eyes in the Sky: Inversion and Imagination from Earth to Satellite and Back",
         speaker: "Lilian Kroth",
         affiliation: "Université de Fribourg",
@@ -46,6 +53,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 43,
         title: "Prelude to the Space Age? Tracing the Cosmic in European Art around 1900",
         speaker: "Christina Ntanovasili",
         affiliation: "Aarhus Universitet",
@@ -61,6 +69,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
     slug: "fall-2025",
     talks: [
       {
+        number: 36,
         title: "History, Communication and the Global Imagination: A Roundtable in Honor of Martin J. Collins",
         speakers: [
           { name: "John Krige", affiliation: "Georgia Institute of Technology" },
@@ -75,6 +84,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 37,
         title: "Territory beyond Earth: Expansionist Cosmic Imaginaries and the China Dream",
         speaker: "Paloma Puente Lozano",
         affiliation: "Universidad Carlos III de Madrid",
@@ -83,6 +93,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 38,
         title: "The Post-Soviet Space Deal: Survival, Adaptation, Commercialization",
         speaker: "Olga Dubrovina",
         affiliation: "Università degli Studi di Milano",
@@ -91,6 +102,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 39,
         title: "'New Planet, Dad. Please!' Multiplanetarity and Terralectics in Contemporary North American Astroculture",
         speaker: "Jens Temmen",
         affiliation: "Katholische Universität Eichstätt-Ingolstadt",
@@ -105,6 +117,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
     slug: "spring-2025",
     talks: [
       {
+        number: 32,
         title: "History and Narrative in China's Space Program",
         speaker: "Tonio Savina",
         affiliation: "Sapienza Università di Roma",
@@ -113,6 +126,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 34,
         title: "Where Were They? The Search for Extraterrestrial Intelligence in the First Space Age",
         speaker: "Robert Poole",
         affiliation: "University of Central Lancashire",
@@ -121,6 +135,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 33,
         title: "The Société Astronomique de France: A Global Popular Astronomy Network in the Belle Époque",
         speaker: "Laurence Guignard",
         affiliation: "Université Paris-Est Créteil",
@@ -129,6 +144,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 35,
         title: "Space on Display: A Conversation among Curators",
         speakers: [
           { name: "Aron Schöpf", affiliation: "Deutsches Museum" },
@@ -147,6 +163,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
     slug: "fall-2024",
     talks: [
       {
+        number: 28,
         title: "Heralds of the Search for Extraterrestrial Intelligence: The C/SETI Novel",
         speaker: "De Witt Douglas Kilgore",
         affiliation: "Indiana University",
@@ -155,6 +172,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 29,
         title: "Whither a Planetary Turn? A Roundtable",
         speakers: [
           { name: "Thore Bjørnvig", affiliation: "Copenhagen" },
@@ -169,6 +187,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 30,
         title: "Computer World: Satellites, Planetization and Pixelation",
         speaker: "Mia Bennett",
         affiliation: "University of Washington",
@@ -177,6 +196,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 31,
         title: "New Directions in NASA History",
         speaker: "Brian Odom",
         affiliation: "NASA",
@@ -191,6 +211,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
     slug: "spring-2024",
     talks: [
       {
+        number: 24,
         title: "Interplanetary Contamination: Insights from Apollo for Asteroids, Artemis and Mars",
         speaker: "Jonathan B. Wiener",
         affiliation: "Duke University",
@@ -199,6 +220,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 25,
         title: "Words in Orbit: A Linguistic Inquiry into Outer Space",
         speaker: "Kajsa Törmä",
         affiliation: "Umeå universitet",
@@ -207,6 +229,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 26,
         title: "SETI during the Cold War: The Prague Spring and an International Symposium that Wasn't",
         speaker: "Gabriela Radulescu",
         affiliation: "Technische Universität Berlin",
@@ -215,6 +238,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 27,
         title: "Cosmism: A Spiritual Reenchantment of Technological Modernity",
         speaker: "Juliette Faure",
         affiliation: "Sciences Po/Université Paris II Panthéon-Assas",
@@ -230,6 +254,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
     slug: "fall-2023",
     talks: [
       {
+        number: 20,
         title: "Mexico in Orbit: Modernity, Nationality and Satellite Fetishism",
         speaker: "Anne W. Johnson",
         affiliation: "Universidad Iberoamericana",
@@ -238,6 +263,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 22,
         title: "Woman/Astronaut: Sally Ride, Work and Gender in Space",
         speaker: "Michèle Matetschk",
         affiliation: "Humboldt-Universität zu Berlin",
@@ -246,6 +272,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 21,
         title: "Politics, Personalities and Space Programs: The Case of Japan",
         speaker: "Brian Harvey",
         affiliation: "FBIS",
@@ -254,6 +281,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 23,
         title: "The LDEF: How a Returned Satellite Changed the Perception of Near-Earth Space",
         speaker: "Luca Thanei",
         affiliation: "ETH Zürich",
@@ -268,6 +296,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
     slug: "spring-2023",
     talks: [
       {
+        number: 16,
         title: "Historicizing the European Space Agency: An Archival Overview, 1987-2000",
         speaker: "Gherardo Bonini",
         affiliation: "Historical Archives of the European Union, Florence",
@@ -276,6 +305,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 17,
         title: "Rocket Boys: Space Enthusiasm in Early 1960s France",
         speaker: "Catherine Radtka",
         affiliation: "Conservatoire national des arts et métiers, Paris",
@@ -284,6 +314,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 18,
         title: "Remaining in the Cradle: Amateurs and Children in Space",
         speaker: "Denis Sivkov",
         affiliation: "Russian Academy of National Economy and Public Administration, Moscow",
@@ -292,6 +323,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 19,
         title: "Planetizing History",
         speakers: [
           { name: "Alexander C. T. Geppert", affiliation: "NYU/NYU Shanghai" },
@@ -309,6 +341,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
     slug: "fall-2022",
     talks: [
       {
+        number: 12,
         title: "'The Widest Practical and Appropriate Dissemination of Information:' Origins and Operations of NASA's History Program",
         speaker: "William P. Barry",
         affiliation: "former NASA Chief Historian",
@@ -317,6 +350,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 13,
         title: "How (Not) to Become a Superpower in Space: Spacelab, Europe and the Politics of Post-Apollo, 1972-1987",
         speaker: "Tilmann Siebeneichner",
         affiliation: "Zentrum für Zeithistorische Forschung Potsdam",
@@ -325,12 +359,23 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 14,
         title: "Aliens in Mexico! Extraterrestrials, Astroculture and Space Imaginaries",
         speaker: "Gloria Maritza Gómez Revuelta",
         affiliation: "El Colegio de México",
         date: "Tuesday, 1 November 2022",
         time: "10:00–11:30 EDT",
         location: "Location: Online",
+      },
+      {
+        number: 15,
+        title: "Making the Ariane Rocket: European Integration and Europe’s Future in Outer Space",
+        speaker: "Nina Klimburg-Witjes",
+        affiliation: "Universität Wien",
+        date: "Tuesday, 6 December 2022",
+        time: "9:00–10:30 EDT",
+        location: "Location: Online",
+        context: "Listed in the original Fall 2022 program.",
       },
     ],
   },
@@ -339,6 +384,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
     slug: "spring-2022",
     talks: [
       {
+        number: 8,
         title: "How to Paint What You Can't See: Astronomical Illustration in the Space Age",
         speaker: "Lois Rosson",
         affiliation: "University of California, Berkeley",
@@ -347,6 +393,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 9,
         title: "The Cosmo-Political: Rethinking the Political in Outer Space",
         speaker: "Rory Rowan",
         affiliation: "Trinity College Dublin",
@@ -355,6 +402,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 10,
         title: "Demonstrating Friendship, Showcasing Parity: Decision-Making in the Apollo-Soyuz Test Project",
         speaker: "Darina Volf",
         affiliation: "Ludwig-Maximilians Universität München",
@@ -363,6 +411,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 11,
         title: "The Intellectual Roots of Space Law: Jurists, Astroculture and Internationalism in the 1950s and 1960s",
         speaker: "François Rulier",
         affiliation: "Université Jean Jaurès, Toulouse",
@@ -377,6 +426,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
     slug: "fall-2021",
     talks: [
       {
+        number: 4,
         title: "When Did Space Turn Dark?",
         speaker: "Vladimir Brljak",
         affiliation: "Durham University",
@@ -385,6 +435,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 5,
         title: "Playing Utopia, Performing Nostalgia? The Contemporary Appeal of Space Race Science Fiction Cinema",
         speaker: "Natalija Majsova",
         affiliation: "University of Ljubljana",
@@ -393,6 +444,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 6,
         title: "The Limits of Human Reality and the Senses of Outer Space: Philosophical Anthropology and the Study of Astroculture",
         speaker: "Brad Tabas",
         affiliation: "ENSTA Bretagne",
@@ -401,6 +453,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 7,
         title: "Rocket Stars in the Global Space Age: Clarke, Qian, Sarabhai, Jähn, Merbold and Tamayo",
         speakers: [
           { name: "Alexander Geppert", affiliation: "NYU/Caltech" },
@@ -471,6 +524,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
     slug: "spring-2021",
     talks: [
       {
+        number: 1,
         title: "Dark Skies: Geography, Geopolitics and Geohistory of Outer Space",
         speaker: "Daniel Deudney",
         affiliation: "Johns Hopkins University",
@@ -479,6 +533,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 2,
         title: "The Eighth Continent: Lunar Enclosures in the Twenty-First Century Race for the Moon",
         speaker: "Tamara Álvarez",
         affiliation: "The New School",
@@ -487,6 +542,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
         location: "Location: Online",
       },
       {
+        number: 3,
         title: "Militant Astroculture and the Cold War: A Roundtable",
         speakers: [
           { name: "Alexander Geppert", affiliation: "NYU" },

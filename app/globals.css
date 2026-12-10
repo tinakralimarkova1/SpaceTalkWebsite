@@ -661,6 +661,88 @@ h3 {
   color: var(--text);
 }
 
+.archive-search {
+  width: min(100%, 46rem);
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 4px 0 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.archive-search:hover,
+.archive-search:focus-within {
+  background: var(--panel-strong);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.archive-search:has(input:focus-visible) {
+  outline: 2px solid var(--muted);
+  outline-offset: 3px;
+}
+
+.archive-search-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.archive-search input {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--foreground);
+  flex: 1;
+  font: inherit;
+  font-size: clamp(0.875rem, 2.4vw, 1rem);
+  min-height: 50px;
+  min-width: 0;
+  padding: 10px 12px 10px 0;
+}
+
+.archive-search input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.archive-search input::placeholder {
+  color: var(--muted);
+}
+
+.archive-search-clear {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  margin-left: -12px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.archive-search-clear:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.archive-search input:focus-visible {
+  outline: none;
+}
+
+.archive-search-clear:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
 .archive-index {
   display: grid;
   gap: 28px;
@@ -754,7 +836,7 @@ h3 {
 
 .archive-talk-speaker {
   color: var(--muted);
-  font-size: var(--font-sm);
+  font-size: 1.125rem;
   font-weight: 400;
   line-height: 1.45;
 }
