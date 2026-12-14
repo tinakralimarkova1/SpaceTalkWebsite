@@ -558,7 +558,7 @@ export const archiveSeasons: { season: string; slug: string; talks: ArchiveTalk[
   },
 ];
 
-export const talks = [
+export const fall2026Talks = [
   {
     number: 44,
     startsAt: "2026-09-15T14:00:00Z",
@@ -626,3 +626,99 @@ export const talks = [
       "In 1961, a group of scientists met at the Green Bank Observatory in West Virginia, USA, to discuss the search for extraterrestrial intelligence. The meeting included men who would become Space Age celebrities: Frank Drake, John Lilly and Carl Sagan. Yet one of the scientists at this meeting, Su-Shu Huang, was barely mentioned by his peers and remained unknown to the public, even though his research on planetary 'habitable zones' has become an ur-text of exoplanet research, cited ten times more frequently now than when he was alive. This talk examines the evolution of Huang's habitable zone as an idea. Although astronomers have now brought thousands of exoplanets into focus, the identification of a 'Goldilocks Zone' favorable to life remains controversial and difficult to resolve.",
   },
 ];
+
+type UpcomingSeasonTalk = {
+  number: number;
+  startsAt: string;
+  title: string;
+  speakers: ArchiveParticipant[];
+  chair?: ArchiveParticipant;
+  date: string;
+  time: string;
+  registrationUrl: string;
+  image: string;
+  imageAlt: string;
+  imageCredit: string;
+  description: string;
+  descriptionEmphasis?: string;
+};
+
+const spring2027Talks: UpcomingSeasonTalk[] = [
+  {
+    number: 48,
+    startsAt: "2027-02-02T15:00:00Z",
+    title: "Space on Display, pt. 2: Ottawa, Paris, Vienna",
+    speakers: [
+      { name: "Christian Klösch", affiliation: "Technisches Museum Wien" },
+      { name: "Mark Read", affiliation: "Cité des Sciences et de l’Industrie" },
+      { name: "Valerie Wood", affiliation: "Ingenium – Canada's Museums of Science and Innovation" },
+    ],
+    date: "Tuesday, 2 February 2027",
+    time: "10–11:30 EST/15–16:30 GMT/16–17:30 CET/23–00:30 CST",
+    registrationUrl: "https://nyu.zoom.us/meeting/register/i91en_W1ToGGqS7ej3f-qA",
+    image: "/talk-images/space-on-display-part-2.jpg",
+    imageAlt: "A full-size spacecraft module displayed in a museum gallery",
+    imageCredit: "A. Robin/EPPDCSI",
+    description:
+      "This NYU Space Talk continues a conversation begun in 2025 with museum specialists from London, Munich and Washington, DC. This time, curators from the Canada Aviation and Space Museum in Ottawa, the Cité des Sciences et de l’Industrie in Paris and the Technisches Museum in Vienna will discuss the challenges and opportunities of putting space on display for a broader audience. The three speakers will consider how rapid changes in spaceflight and exploration worldwide bear on their collecting, display and interpretation practices, with particular attention to practical and conceptual issues in space historiography, museology and public history.",
+  },
+  {
+    number: 49,
+    startsAt: "2027-03-02T15:00:00Z",
+    title: "Chronicling the Space Age",
+    speakers: [{ name: "Jonathan McDowell", affiliation: "Durham University" }],
+    date: "Tuesday, 2 March 2027",
+    time: "10–11:30 EST/15–16:30 GMT/16–17:30 CET/23–00:30 CST",
+    registrationUrl: "https://nyu.zoom.us/meeting/register/rjuYUeZbTXCLs5Y7fTi6IA",
+    image: "/talk-images/mcdowell-orbital-population.jpg",
+    imageAlt: "Stacked chart showing the growth of satellites and debris in orbit since the 1950s",
+    imageCredit: "Jonathan's Space Home Page",
+    descriptionEmphasis: "Jonathan’s Space Report",
+    description:
+      "The General Catalog of Space Objects (GCAT) is a comprehensive database covering space activities since the earliest suborbital launches of the 1940s. Released in 2020, it grew out of Jonathan’s Space Report (JSR), a newsletter that has tracked satellite launches since 1989. This talk will describe the structure of the catalog, the research that goes into compiling it, and the challenges involved in keeping individual records accurate and up to date. It will also discuss some of the decisions about what to include. Examples will then show how the catalog can provide insight into the dramatic changes in spaceflight over the past decade, including the advent of mega-constellations, the rise of China's commercial space sector and the increase in satellite reentries.",
+  },
+  {
+    number: 50,
+    startsAt: "2027-04-06T14:00:00Z",
+    title: "NYU Space Talks @ 50: A Roundtable",
+    speakers: [
+      { name: "Christoph Conrad", affiliation: "Université de Genève" },
+      { name: "Kathryn Denning", affiliation: "York University" },
+      { name: "De Witt Douglas Kilgore", affiliation: "Indiana University" },
+      { name: "Robert Poole", affiliation: "University of Lancashire" },
+      { name: "Denis Sivkov", affiliation: "Saint Tikhon's Orthodox University" },
+      { name: "Brad Tabas", affiliation: "ENSTA Institut Polytechnique de Paris" },
+      { name: "Itir Toksöz", affiliation: "Doğuş University" },
+    ],
+    chair: { name: "Alexander C. T. Geppert", affiliation: "New York University/NYU Shanghai" },
+    date: "Tuesday, 6 April 2027",
+    time: "10–11:30 EDT/15–16:30 BST/16–17:30 CEST/22–23:30 CST",
+    registrationUrl: "https://nyu.zoom.us/meeting/register/DJeatg0WTc-Gx76WB0Ergw",
+    image: "/talk-images/space-talks-50-roundtable.jpg",
+    imageAlt: "Illustrated solar system map showing planetary orbits and early spacecraft trajectories",
+    imageCredit: "Jan Klima, Slunecni soustava (1965)",
+    description:
+      "The fiftieth installment of the 'NYU Space Talks: History, Politics, Astroculture' lecture series is an occasion to pause and take stock. Seven regular participants and longtime contributors from Canada, France, Great Britain, Switzerland, Turkey, Russia and the United States, representing history, anthropology, literary studies, philosophy and political science, will discuss the achievements and challenges of this globe-spanning collective effort. What have we learned? What is the state of the field (if there is one)? And which topics and approaches merit closer attention? After the brief presentations, audience members are invited to share their own reflections and suggestions.",
+  },
+  {
+    number: 51,
+    startsAt: "2027-05-04T14:00:00Z",
+    title: "A Trip to the Moon at the Fairground: From Coney Island to the Viennese Prater",
+    speakers: [{ name: "Gudrun Rath", affiliation: "Kunstuniversität Linz" }],
+    date: "Tuesday, 4 May 2027",
+    time: "10–11:30 EDT/15–16:30 BST/16–17:30 CEST/22–23:30 CST",
+    registrationUrl: "https://nyu.zoom.us/meeting/register/0yl9I2qSRKytasGlC8OkQg",
+    image: "/talk-images/rath-prater-rocket-ride.jpg",
+    imageAlt: "Pink German-language ticket for a single ride on the Raketenbahn at Vienna’s Prater",
+    imageCredit: "E. Zawadil, Praterhütte Nr. 68, Wien Museum (ca. 1944)",
+    description:
+      "This paper examines how mid-nineteenth- to mid-twentieth-century fairground attractions such as the 'Trip to the Moon' at New York’s Coney Island made outer space experiences accessible to a wider public, combining distinctive aesthetic and bodily sensations with an escape from everyday life. The focus is on the Viennese Prater. From the 1840s to the 1960s, its space-themed rides included one inspired by the original lunar ride as well as ‘Festival on the Mars’. The paper argues that these fairground attractions provided more than just popular pleasures because of their close ties to the Prater’s history as a testing ground for new technologies and aeronautical engineering and, more broadly, as a site of social experimentation.",
+  },
+];
+
+export const currentSeason = {
+  label: "Spring 2027",
+  shortLabel: "Spr 27",
+  title: "Season XIII",
+  talks: spring2027Talks,
+};

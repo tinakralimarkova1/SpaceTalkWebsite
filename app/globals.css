@@ -546,7 +546,7 @@ h3 {
 
 .talk-image {
   display: block;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
 }
 
@@ -567,6 +567,12 @@ h3 {
 .comment {
   font-style: italic;
   margin-bottom: 18px;
+}
+
+.talk-chair {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
 }
 
 .talk-description {

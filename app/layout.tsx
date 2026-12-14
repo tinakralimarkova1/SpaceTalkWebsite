@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ParallaxBackground } from "./components/ParallaxBackground";
 import { SiteHeader } from "./components/SiteHeader";
+import { currentSeason } from "./data";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./site-metadata";
 import "./globals.css";
 
@@ -27,7 +28,7 @@ export default function RootLayout({
       <body>
         <ParallaxBackground />
         <a className="skip-link" href="#main-content">Skip to content</a>
-        <SiteHeader />
+        <SiteHeader seasonLabel={currentSeason.label} shortSeasonLabel={currentSeason.shortLabel} />
         {children}
       </body>
     </html>

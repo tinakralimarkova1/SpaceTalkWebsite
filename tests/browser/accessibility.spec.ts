@@ -130,7 +130,7 @@ test("archive roundtables pair every speaker with their institution", async ({ p
 test("archive sorts by date without renumbering talks", async ({ page }) => {
   await page.goto("/");
   const currentTalkNumbers = await page.locator(".talk-card h3").allTextContents();
-  expect(currentTalkNumbers.map((title) => Number.parseInt(title, 10)).sort()).toEqual([44, 45, 46, 47]);
+  expect(currentTalkNumbers.map((title) => Number.parseInt(title, 10)).sort()).toEqual([48, 49, 50, 51]);
 
   await page.goto("/archive");
   await expect(page.locator("#spring-2026 .archive-talk-title")).toHaveText([

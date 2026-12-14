@@ -1,8 +1,9 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import { connection } from "next/server";
 import FoldText from "@/components/FoldText";
 import { NewsletterForm } from "./components/NewsletterForm";
-import { talks } from "./data";
+import { currentSeason } from "./data";
 import { createPageMetadata, SITE_DESCRIPTION, SITE_NAME } from "./site-metadata";
 
 export const metadata = createPageMetadata({
@@ -12,15 +13,19 @@ export const metadata = createPageMetadata({
   absoluteTitle: true,
 });
 
-type SeasonTalk = (typeof talks)[number];
+type SeasonTalk = (typeof currentSeason.talks)[number];
 
 function TalkCard({ registrationOpen, talk }: { registrationOpen: boolean; talk: SeasonTalk }) {
+  const timeZones = talk.time.split("/");
+  const emphasis = talk.descriptionEmphasis;
+  const [before, after] = emphasis ? talk.description.split(emphasis) : [talk.description];
+
   return (
     <article className="talk-card" data-starts-at={talk.startsAt}>
       <div className="talk-date">
         <span>{talk.date}</span>
         <strong className="talk-times">
-          {[talk.time.split("/").slice(0, 2), talk.time.split("/").slice(2)].map(
+          {[timeZones.slice(0, 2), timeZones.slice(2)].map(
             (timeRow) => (
               <span className="talk-time-row" key={timeRow.join("/")}>
                 {timeRow.map((time) => {
@@ -39,9 +44,19 @@ function TalkCard({ registrationOpen, talk }: { registrationOpen: boolean; talk:
       <div className="talk-heading">
         <h3>{talk.number}. {talk.title}</h3>
         <p className="speaker">
-          {talk.speaker} <span>({talk.affiliation})</span>
+          {talk.speakers.map(({ name, affiliation }, index) => (
+            <Fragment key={name}>
+              {index > 0 ? ", " : null}
+              {name}{affiliation ? <span> ({affiliation})</span> : null}
+            </Fragment>
+          ))}
         </p>
-        {talk.comment ? <p className="comment">{talk.comment}</p> : null}
+        {talk.chair ? (
+          <p className="speaker talk-chair">
+            <span>Chair: </span><strong>{talk.chair.name}</strong>
+            {talk.chair.affiliation ? <span> ({talk.chair.affiliation})</span> : null}
+          </p>
+        ) : null}
       </div>
       <div className="talk-image-frame">
         <Image
@@ -53,7 +68,9 @@ function TalkCard({ registrationOpen, talk }: { registrationOpen: boolean; talk:
         />
       </div>
       <div className="talk-content">
-        <p className="talk-description">{talk.description}</p>
+        <p className="talk-description">
+          {before}{emphasis ? <em>{emphasis}</em> : null}{after}
+        </p>
         {registrationOpen ? (
           <a
             className="rsvp-button"
@@ -74,10 +91,10 @@ export default async function Home() {
   // The request time determines which registration links remain available.
   // eslint-disable-next-line react-hooks/purity
   const now = Date.now();
-  const upcomingTalks = talks
+  const upcomingTalks = currentSeason.talks
     .filter((talk) => new Date(talk.startsAt).getTime() > now)
     .sort((first, second) => first.startsAt.localeCompare(second.startsAt));
-  const pastTalks = talks
+  const pastTalks = currentSeason.talks
     .filter((talk) => new Date(talk.startsAt).getTime() <= now)
     .sort((first, second) => second.startsAt.localeCompare(first.startsAt));
 
@@ -111,7 +128,7 @@ export default async function Home() {
           </h1>
           <div className="hero-actions">
             <a className="button primary" href="#schedule">
-              Fall 2026
+              {currentSeason.label}
             </a>
             <a className="button secondary" href="#contact">
               Newsletter
@@ -139,8 +156,8 @@ export default async function Home() {
 
       <section id="schedule" className="section schedule-section">
         <div className="section-heading">
-          <p className="section-label">/ Fall 2026</p>
-          <h2>Season XII</h2>
+          <p className="section-label">/ {currentSeason.label}</p>
+          <h2>{currentSeason.title}</h2>
         </div>
         {upcomingTalks.length > 0 ? (
           <div className="talk-list upcoming-talks" aria-label="Upcoming talks">

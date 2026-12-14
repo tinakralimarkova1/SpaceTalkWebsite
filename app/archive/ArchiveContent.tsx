@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 
-import { archiveSeasons, talks } from "../data";
+import { archiveSeasons, fall2026Talks } from "../data";
 import { YearNavigation } from "../components/YearNavigation";
 import archiveAbstracts from "../../content/archive-abstracts.json";
 import archiveImages from "../../content/archive-images.json";
@@ -25,7 +25,7 @@ const seasonNumberBySlug: Record<string, string> = {
 };
 
 const allArchiveSeasons: typeof archiveSeasons = [
-  { season: "Fall 2026", slug: "fall-2026", talks },
+  { season: "Fall 2026", slug: "fall-2026", talks: fall2026Talks },
   ...archiveSeasons,
 ];
 

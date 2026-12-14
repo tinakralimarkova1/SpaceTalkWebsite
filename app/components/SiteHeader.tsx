@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-export function SiteHeader() {
+export function SiteHeader({ seasonLabel, shortSeasonLabel }: { seasonLabel: string; shortSeasonLabel: string }) {
   const [isMoreOpen, setIsMoreOpen] = useState(false);
   const moreMenuRef = useRef<HTMLDivElement>(null);
   const moreButtonRef = useRef<HTMLButtonElement>(null);
@@ -44,9 +44,9 @@ export function SiteHeader() {
       </a>
       <nav className="site-navigation" aria-label="Primary navigation">
         <Link href="/#about">Home</Link>
-        <Link aria-label="Fall 2026" href="/#schedule">
-          <span className="nav-label-desktop">Fall 2026</span>
-          <span className="nav-label-mobile">Fall 26</span>
+        <Link aria-label={seasonLabel} href="/#schedule">
+          <span className="nav-label-desktop">{seasonLabel}</span>
+          <span className="nav-label-mobile">{shortSeasonLabel}</span>
         </Link>
         <Link href="/#contact">Contact</Link>
         <Link href="/about">About</Link>
